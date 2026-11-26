@@ -1,0 +1,10 @@
+configuration:
+  ARCANE_ENCRYPTION_KEY:
+    name: Verschlüsselungsschlüssel
+    description: "Einmalig erzeugen, zum Beispiel mit openssl rand -hex 32. Bei Updates denselben Schlüssel verwenden."
+  ARCANE_DEFAULT_ADMIN_PASSWORD:
+    name: Erstes Admin-Passwort
+    description: "Passwort für das beim ersten Start angelegte Konto arcane. Mindestens 16 Zeichen verwenden."
+  ARCANE_APP_URL:
+    name: Öffentliche URL
+    description: "Optional. Die vollständige Adresse, unter der du Arcane im Browser aufrufst."
