@@ -2,18 +2,6 @@
 
 Installiert den [Arcane Manager](https://github.com/getarcaneapp/arcane) als Community-App auf Home Assistant OS. Unterstützt x86-64 (`amd64`) und ARM64 (`aarch64`).
 
-## Projekt auf GitHub hochladen
-
-Ein leeres GitHub-Repository erstellen und den **Inhalt** dieses Ordners hochladen. `repository.yaml` gehört auf dieselbe Ebene wie `arcane/`. Wenn du Git verwendest, führe im entpackten Projektordner diese Befehle aus und ersetze den Repository-Link durch deinen eigenen.
-
-```sh
-git init -b main
-git add .
-git commit -m "Add Arcane app for Home Assistant"
-git remote add origin https://github.com/DEIN-NAME/arcane-home-assistant.git
-git push -u origin main
-```
-
 Füge danach die URL deines erreichbaren Repositorys unter **Einstellungen → Apps → App installieren → ⋮ → Repositories** hinzu. Installiere **Arcane** und folge der [Einrichtung](arcane/DOCS.md). Der Supervisor baut das Image direkt auf dem Gerät.
 
 ## Arcane aktualisieren
