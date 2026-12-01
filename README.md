@@ -18,8 +18,9 @@ Du kannst die Repository-URL auch manuell unter **Einstellungen → Apps → App
 3. Aktualisiere die Ansicht im Home-Assistant-App-Store und installiere das angebotene Update. Falls es noch nicht angezeigt wird, lade den App-Store über dessen Menü neu.
 
 
-# English
-# Arcane for Home Assistant
+
+
+# English - Arcane for Home Assistant
 
 Installs the [Arcane Manager](https://github.com/getarcaneapp/arcane) as a community add-on on Home Assistant OS. Supports x86-64 (`amd64`) and ARM64 (`aarch64`).
 
