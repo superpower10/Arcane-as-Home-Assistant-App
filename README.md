@@ -10,15 +10,11 @@ Der Button öffnet den Dialog zum Hinzufügen des Repositorys mit vorausgefüllt
 
 Du kannst die Repository-URL auch manuell unter **Einstellungen → Apps → App installieren → ⋮ → Repositories** hinzufügen. Installiere **Arcane** und folge der [Einrichtung](arcane/DOCS.md).
 
-
 ## Arcane aktualisieren
 
 1. Öffne [Arcane Releases](https://github.com/getarcaneapp/arcane/releases/latest) und suche die neueste Versions-Nummer die du installieren willst.
 2. Ändere in [`arcane/config.yaml`](arcane/config.yaml) die Zeile `version:` auf die neue Versionsnummer ohne führendes `v`. Übernimm die Änderung im Standardbranch deines Repositorys.
 3. Aktualisiere die Ansicht im Home-Assistant-App-Store und installiere das angebotene Update. Falls es noch nicht angezeigt wird, lade den App-Store über dessen Menü neu.
-
-
-
 
 # English - Arcane for Home Assistant
 
