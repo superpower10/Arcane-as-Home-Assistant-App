@@ -8,7 +8,7 @@ Installiert den [Arcane Manager](https://github.com/getarcaneapp/arcane) als Com
 
 Der Button öffnet den Dialog zum Hinzufügen des Repositorys mit vorausgefüllter URL. 
 
-Du kannst die Repository-URL auch manuell unter **Einstellungen → Apps → App installieren → ⋮ → Repositories** hinzufügen. Installiere **Arcane** und folge der [Einrichtung](arcane/DOCS.md). Der Supervisor baut das Image direkt auf dem Gerät.
+Du kannst die Repository-URL auch manuell unter **Einstellungen → Apps → App installieren → ⋮ → Repositories** hinzufügen. Installiere **Arcane** und folge der [Einrichtung](arcane/DOCS.md).
 
 
 ## Arcane aktualisieren
