@@ -2,7 +2,11 @@
 
 Installiert den [Arcane Manager](https://github.com/getarcaneapp/arcane) als Community-App auf Home Assistant OS. Unterstützt x86-64 (`amd64`) und ARM64 (`aarch64`).
 
-Füge danach die URL deines erreichbaren Repositorys unter **Einstellungen → Apps → App installieren → ⋮ → Repositories** hinzu. Installiere **Arcane** und folge der [Einrichtung](arcane/DOCS.md). Der Supervisor baut das Image direkt auf dem Gerät.
+## Installation
+
+[![Repository zu Home Assistant hinzufügen](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fsuperpower10%2FArcane-as-Home-Assistant-App)
+
+Der Button öffnet den Dialog zum Hinzufügen des Repositorys mit vorausgefüllter URL. Du kannst die Repository-URL auch manuell unter **Einstellungen → Apps → App installieren → ⋮ → Repositories** hinzufügen. Installiere **Arcane** und folge der [Einrichtung](arcane/DOCS.md). Der Supervisor baut das Image direkt auf dem Gerät.
 
 ## Arcane aktualisieren
 
