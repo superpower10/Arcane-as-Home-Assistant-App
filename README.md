@@ -11,9 +11,3 @@ Füge danach die URL deines erreichbaren Repositorys unter **Einstellungen → A
 3. Aktualisiere die Ansicht im Home-Assistant-App-Store und installiere das angebotene Update. Falls es noch nicht angezeigt wird, lade den App-Store über dessen Menü neu.
 
 Der Supervisor übergibt `version` beim Build als `BUILD_VERSION`. Der Dockerfile zieht damit `ghcr.io/getarcaneapp/manager:v<version>`. Derselbe Eintrag bestimmt die App-Version, die Home Assistant anzeigt. Die App-Daten werden beim Update weiterverwendet.
-
-GitHub Actions prüft den Image-Build für beide Architekturen. Der Workflow veröffentlicht keine Images und ist für die Installation auf Home Assistant nicht erforderlich.
-
-- [Arcane-Installation](https://getarcane.app/docs/get-started/installation)
-- [Home Assistant App-Builds](https://contributors.home-assistant.io/apps/guides/dockerfile/)
-- [Pi-hole-Beispiel](https://github.com/casperklein/homeassistant-addons/tree/master/pi-hole)
