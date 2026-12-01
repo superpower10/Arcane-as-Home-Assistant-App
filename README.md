@@ -13,8 +13,7 @@ Du kannst die Repository-URL auch manuell unter **Einstellungen → Apps → App
 
 ## Arcane aktualisieren
 
-1. Öffne [Arcane Releases](https://github.com/getarcaneapp/arcane/releases/latest).
+1. Öffne [Arcane Releases](https://github.com/getarcaneapp/arcane/releases/latest) und suche die neueste Versions-Nummer die du installieren willst.
 2. Ändere in [`arcane/config.yaml`](arcane/config.yaml) die Zeile `version:` auf die neue Versionsnummer ohne führendes `v`. Übernimm die Änderung im Standardbranch deines Repositorys.
 3. Aktualisiere die Ansicht im Home-Assistant-App-Store und installiere das angebotene Update. Falls es noch nicht angezeigt wird, lade den App-Store über dessen Menü neu.
 
-Der Supervisor übergibt `version` beim Build als `BUILD_VERSION`. Der Dockerfile zieht damit `ghcr.io/getarcaneapp/manager:v<version>`. Derselbe Eintrag bestimmt die App-Version, die Home Assistant anzeigt. Die App-Daten werden beim Update weiterverwendet.
