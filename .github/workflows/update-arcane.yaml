@@ -1,0 +1,73 @@
+name: Arcane aktualisieren
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arcane-version-update
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  update:
+    if: github.ref_name == github.event.repository.default_branch && github.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Neue stabile Arcane-Version prüfen
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          release=$(gh api repos/getarcaneapp/arcane/releases/latest --jq .tag_name)
+          python3 - "$release" <<'PY'
+          import os
+          import re
+          import sys
+          from pathlib import Path
+
+          config = Path("arcane/config.yaml")
+          pattern = r'^version: "([0-9]+\.[0-9]+\.[0-9]+)"$'
+          matches = re.findall(pattern, config.read_text(), re.MULTILINE)
+          release = re.fullmatch(r'v([0-9]+\.[0-9]+\.[0-9]+)', sys.argv[1])
+          if len(matches) != 1 or release is None:
+              sys.exit("Unerwartetes Versionsformat")
+
+          current = matches[0]
+          latest = release[1]
+          def version_parts(version):
+              return tuple(map(int, version.split(".")))
+
+          if version_parts(latest) > version_parts(current):
+              with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+                  print(f"latest={latest}", file=output)
+          else:
+              print(f"Arcane {current} ist bereits aktuell (Upstream: {latest}).")
+          PY
+
+      - name: Image prüfen und App-Version aktualisieren
+        if: steps.version.outputs.latest != ''
+        env:
+          ARCANE_VERSION: ${{ steps.version.outputs.latest }}
+        run: |
+          image="ghcr.io/getarcaneapp/manager:v$ARCANE_VERSION"
+          docker buildx imagetools inspect --raw "$image" |
+            jq -e '([.manifests[] | select(.platform.os == "linux") | .platform.architecture] | contains(["amd64","arm64"]))' >/dev/null
+
+          sed -i -E "s/^version: \"[0-9]+\.[0-9]+\.[0-9]+\"$/version: \"$ARCANE_VERSION\"/" arcane/config.yaml
+          git diff --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- arcane/config.yaml
+          git commit -m "Update Arcane to $ARCANE_VERSION"
+          git push
