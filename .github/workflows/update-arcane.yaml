@@ -38,58 +38,76 @@ jobs:
           import sys
           from pathlib import Path
 
-          config = Path("arcane/config.yaml")
-          pattern = r'^version: "([0-9]+\.[0-9]+\.[0-9]+)"$'
-          matches = re.findall(pattern, config.read_text(), re.MULTILINE)
-          release = re.fullmatch(r'v([0-9]+\.[0-9]+\.[0-9]+)', sys.argv[1])
-          if len(matches) != 1 or release is None:
+          version = r'([0-9]+\.[0-9]+\.[0-9]+)'
+          config = Path("arcane/config.yaml").read_text()
+          dockerfile = Path("arcane/Dockerfile").read_text()
+          app = re.findall(r'^version: "' + version + r'"$', config, re.MULTILINE)
+          pinned = re.findall(r'^ARG ARCANE_VERSION=' + version + r'$', dockerfile, re.MULTILINE)
+          upstream = re.fullmatch(r'v' + version, sys.argv[1])
+          legacy = 'FROM ghcr.io/getarcaneapp/manager:v' + '$' + '{BUILD_VERSION}' in dockerfile
+          if len(app) != 1 or upstream is None or len(pinned) != (0 if legacy else 1):
               sys.exit("Unerwartetes Versionsformat")
 
-          current = matches[0]
-          latest = release[1]
-          def version_parts(version):
-              return tuple(map(int, version.split(".")))
+          def version_parts(value):
+              return tuple(map(int, value.split(".")))
 
+          def app_version(arcane):
+              major, minor, patch = version_parts(arcane)
+              if (major, minor, patch) < (3, 2, 0):
+                  sys.exit("Arcane-Version liegt unter der Basis 3.2.0")
+              return f"{major - 2}.{minor - 2 if major == 3 else minor}.{patch}"
+
+          current = app[0] if legacy else pinned[0]
+          if not legacy and app[0] != app_version(current):
+              sys.exit("App-Version und Arcane-Version passen nicht zusammen")
+          target = max(current, upstream[1], key=version_parts)
           with open(os.environ["GITHUB_OUTPUT"], "a") as output:
-              if version_parts(latest) >= version_parts(current):
-                  print(f"release={latest}", file=output)
-              if version_parts(latest) > version_parts(current):
-                  print(f"latest={latest}", file=output)
-          if version_parts(latest) <= version_parts(current):
-              print(f"Arcane {current} ist bereits aktuell (Upstream: {latest}).")
+              print(f"arcane={target}", file=output)
+              print(f"app={app_version(target)}", file=output)
+              if legacy or target != current:
+                  print("update=true", file=output)
+          print(f"Arcane {target} → App {app_version(target)}")
           PY
 
       - name: Image prüfen und App-Version aktualisieren
-        if: steps.version.outputs.latest != ''
+        if: steps.version.outputs.update == 'true'
         env:
-          ARCANE_VERSION: ${{ steps.version.outputs.latest }}
+          ARCANE_VERSION: ${{ steps.version.outputs.arcane }}
+          APP_VERSION: ${{ steps.version.outputs.app }}
         run: |
           image="ghcr.io/getarcaneapp/manager:v$ARCANE_VERSION"
           docker buildx imagetools inspect --raw "$image" |
             jq -e '([.manifests[] | select(.platform.os == "linux") | .platform.architecture] | contains(["amd64","arm64"]))' >/dev/null
 
-          sed -i -E "s/^version: \"[0-9]+\.[0-9]+\.[0-9]+\"$/version: \"$ARCANE_VERSION\"/" arcane/config.yaml
+          sed -i -E "s/^version: \"[0-9]+\.[0-9]+\.[0-9]+\"$/version: \"$APP_VERSION\"/" arcane/config.yaml
+          if grep -Fqx 'ARG BUILD_VERSION' arcane/Dockerfile; then
+            sed -i -e 's/^# The Supervisor passes config.yaml.s version as BUILD_VERSION\./# Arcane image version maintained by the update workflow./' \
+              -e "s/^ARG BUILD_VERSION$/ARG ARCANE_VERSION=$ARCANE_VERSION/" \
+              -e 's/manager:v${BUILD_VERSION}/manager:v${ARCANE_VERSION}/' arcane/Dockerfile
+          else
+            sed -i -E "s/^ARG ARCANE_VERSION=[0-9]+\.[0-9]+\.[0-9]+$/ARG ARCANE_VERSION=$ARCANE_VERSION/" arcane/Dockerfile
+          fi
           git diff --check
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- arcane/config.yaml
-          git commit -m "Update Arcane to $ARCANE_VERSION"
+          git add -- arcane/config.yaml arcane/Dockerfile
+          git commit -m "Update app to $APP_VERSION (Arcane $ARCANE_VERSION)"
           git push
 
       - name: GitHub-Release veröffentlichen
-        if: steps.version.outputs.release != ''
         env:
           GH_TOKEN: ${{ github.token }}
-          ARCANE_VERSION: ${{ steps.version.outputs.release }}
+          ARCANE_VERSION: ${{ steps.version.outputs.arcane }}
+          APP_VERSION: ${{ steps.version.outputs.app }}
         run: |
-          tag="v$ARCANE_VERSION"
+          tag="v$APP_VERSION"
           if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             exit 0
           fi
 
           # Retry publishing after a successful version commit, without releasing manual edits.
           commit=$(git log -1 --format=%H -- arcane/config.yaml)
-          if [[ "$(git show -s --format=%s "$commit")" != "Update Arcane to $ARCANE_VERSION" ]]; then
+          if [[ "$(git show -s --format=%s "$commit")" != "Update app to $APP_VERSION (Arcane $ARCANE_VERSION)" ]]; then
             echo "Kein automatischer Versions-Commit für $tag."
             exit 0
           fi
@@ -102,5 +120,5 @@ jobs:
           fi
 
           gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$commit" \
-            --title "Arcane $ARCANE_VERSION" \
-            --notes "Aktualisiert die Home-Assistant-App auf [Arcane $ARCANE_VERSION](https://github.com/getarcaneapp/arcane/releases/tag/$tag)."
+            --title "Arcane für Home Assistant $APP_VERSION" \
+            --notes "Home-Assistant-App $APP_VERSION mit [Arcane $ARCANE_VERSION](https://github.com/getarcaneapp/arcane/releases/tag/v$ARCANE_VERSION)."
