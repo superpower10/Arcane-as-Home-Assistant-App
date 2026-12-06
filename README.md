@@ -12,9 +12,11 @@ Du kannst die Repository-URL auch manuell unter **Einstellungen → Apps → App
 
 ## Arcane aktualisieren
 
-1. Öffne [Arcane Releases](https://github.com/getarcaneapp/arcane/releases/latest) und suche die neueste Versions-Nummer die du installieren willst.
-2. Ändere in [`arcane/config.yaml`](arcane/config.yaml) die Zeile `version:` auf die neue Versionsnummer ohne führendes `v`. Übernimm die Änderung im Standardbranch deines Repositorys.
-3. Aktualisiere die Ansicht im Home-Assistant-App-Store und installiere das angebotene Update. Falls es noch nicht angezeigt wird, lade den App-Store über dessen Menü neu.<br><br><br>
+GitHub Actions prüft alle sechs Stunden auf stabile [Arcane-Releases](https://github.com/getarcaneapp/arcane/releases/latest). Ein Update passt die App-Version in [`arcane/config.yaml`](arcane/config.yaml) und die Arcane-Image-Version im [`arcane/Dockerfile`](arcane/Dockerfile) an und veröffentlicht ein GitHub-Release.
+
+Arcane 3.2.0 entspricht App 1.0.0. Beispiele: Arcane 3.2.1 → App 1.0.1, Arcane 3.3.0 → App 1.1.0, Arcane 4.0.0 → App 2.0.0.
+
+Aktualisiere den Home-Assistant-App-Store und installiere das angebotene Update.<br><br><br>
 
 # English - Arcane for Home Assistant
 
@@ -30,6 +32,8 @@ Alternatively, you can add the repository URL manually by going to **Settings �
 
 ## Updating Arcane
 
-1. Go to [Arcane Releases](https://github.com/getarcaneapp/arcane/releases/latest) and identify the latest version number you wish to install.
-2. In [`arcane/config.yaml`](arcane/config.yaml), update the `version:` line to the new version number (omitting the leading `v`). Commit this change to the default branch of your repository.
-3. Refresh the view in the Home Assistant Add-on Store and install the available update. If it does not appear, reload the Add-on Store via its menu.
+GitHub Actions checks for stable [Arcane releases](https://github.com/getarcaneapp/arcane/releases/latest) every six hours. An update changes the app version in [`arcane/config.yaml`](arcane/config.yaml) and the Arcane image version in [`arcane/Dockerfile`](arcane/Dockerfile), then publishes a GitHub release.
+
+Arcane 3.2.0 maps to app 1.0.0. Examples: Arcane 3.2.1 → app 1.0.1, Arcane 3.3.0 → app 1.1.0, Arcane 4.0.0 → app 2.0.0.
+
+Refresh the Home Assistant App Store and install the available update.
