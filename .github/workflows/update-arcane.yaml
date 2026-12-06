@@ -23,6 +23,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
 
       - name: Neue stabile Arcane-Version prüfen
         id: version
@@ -48,10 +50,12 @@ jobs:
           def version_parts(version):
               return tuple(map(int, version.split(".")))
 
-          if version_parts(latest) > version_parts(current):
-              with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              if version_parts(latest) >= version_parts(current):
+                  print(f"release={latest}", file=output)
+              if version_parts(latest) > version_parts(current):
                   print(f"latest={latest}", file=output)
-          else:
+          if version_parts(latest) <= version_parts(current):
               print(f"Arcane {current} ist bereits aktuell (Upstream: {latest}).")
           PY
 
@@ -71,3 +75,32 @@ jobs:
           git add -- arcane/config.yaml
           git commit -m "Update Arcane to $ARCANE_VERSION"
           git push
+
+      - name: GitHub-Release veröffentlichen
+        if: steps.version.outputs.release != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARCANE_VERSION: ${{ steps.version.outputs.release }}
+        run: |
+          tag="v$ARCANE_VERSION"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            exit 0
+          fi
+
+          # Retry publishing after a successful version commit, without releasing manual edits.
+          commit=$(git log -1 --format=%H -- arcane/config.yaml)
+          if [[ "$(git show -s --format=%s "$commit")" != "Update Arcane to $ARCANE_VERSION" ]]; then
+            echo "Kein automatischer Versions-Commit für $tag."
+            exit 0
+          fi
+
+          if tagged_commit=$(git rev-parse --verify "refs/tags/$tag^{commit}" 2>/dev/null); then
+            if [[ "$tagged_commit" != "$commit" ]]; then
+              echo "::error::Tag $tag verweist auf einen anderen Commit."
+              exit 1
+            fi
+          fi
+
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$commit" \
+            --title "Arcane $ARCANE_VERSION" \
+            --notes "Aktualisiert die Home-Assistant-App auf [Arcane $ARCANE_VERSION](https://github.com/getarcaneapp/arcane/releases/tag/$tag)."
