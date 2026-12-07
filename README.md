@@ -8,7 +8,7 @@ Installiert den [Arcane Manager](https://github.com/getarcaneapp/arcane) als Com
 
 Der Button öffnet den Dialog zum Hinzufügen des Repositorys mit vorausgefüllter URL. 
 
-Du kannst die Repository-URL auch manuell unter **Einstellungen → Apps → App installieren → ⋮ → Repositories** hinzufügen. Installiere **Arcane** und folge der [Einrichtung](arcane/DOCS.md).<br><br>
+Du kannst die Repository-URL auch manuell unter **Einstellungen → Apps → App installieren → ⋮ → Repositories** hinzufügen. Installiere **Arcane** und folge der [Einrichtung](arcane/DOCS.md).<br>
 
 Arcane 3.2.0 entspricht App 1.0.0. Beispiele: Arcane 3.2.1 → App 1.0.1, Arcane 3.3.0 → App 1.1.0, Arcane 4.0.0 → App 2.0.0.<br><br>
 
@@ -22,6 +22,6 @@ Installs the [Arcane Manager](https://github.com/getarcaneapp/arcane) as a commu
 
 This button opens the dialog to add the repository, with the URL pre-filled.
 
-Alternatively, you can add the repository URL manually by going to **Settings → Add-ons → Add-on Store → ⋮ → Repositories**. Install **Arcane** and follow the [setup instructions](arcane/DOCS.md).<br><br>
+Alternatively, you can add the repository URL manually by going to **Settings → Add-ons → Add-on Store → ⋮ → Repositories**. Install **Arcane** and follow the [setup instructions](arcane/DOCS.md).<br>
 
 Arcane 3.2.0 maps to app 1.0.0. Examples: Arcane 3.2.1 → app 1.0.1, Arcane 3.3.0 → app 1.1.0, Arcane 4.0.0 → app 2.0.0.
