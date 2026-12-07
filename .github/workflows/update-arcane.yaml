@@ -76,6 +76,7 @@ jobs:
       - name: Image prüfen und App-Version aktualisieren
         if: steps.version.outputs.update == 'true'
         env:
+          GH_TOKEN: ${{ github.token }}
           ARCANE_VERSION: ${{ steps.version.outputs.arcane }}
           APP_VERSION: ${{ steps.version.outputs.app }}
         run: |
@@ -91,10 +92,25 @@ jobs:
           else
             sed -i -E "s/^ARG ARCANE_VERSION=[0-9]+\.[0-9]+\.[0-9]+$/ARG ARCANE_VERSION=$ARCANE_VERSION/" arcane/Dockerfile
           fi
+          upstream_notes=$(mktemp)
+          changelog=$(mktemp)
+          gh api "repos/getarcaneapp/arcane/releases/tags/v$ARCANE_VERSION" --jq '.body // ""' > "$upstream_notes"
+          {
+            printf '# Changelog\n\n<!-- app-release -->\n## %s\n\n' "$APP_VERSION"
+            printf -- '- Das Arcane-Image wurde auf [%s](https://github.com/getarcaneapp/arcane/releases/tag/v%s) aktualisiert.\n' "$ARCANE_VERSION" "$ARCANE_VERSION"
+            if grep -q '[^[:space:]]' "$upstream_notes"; then
+              printf '\n### Änderungen in Arcane %s\n\n' "$ARCANE_VERSION"
+              sed -E 's/^#{1,2} /#### /; s/^<!-- app-release -->$//' "$upstream_notes"
+            fi
+            printf '\n'
+            tail -n +3 arcane/CHANGELOG.md
+          } > "$changelog"
+          mv "$changelog" arcane/CHANGELOG.md
+
           git diff --check
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- arcane/config.yaml arcane/Dockerfile
+          git add -- arcane/config.yaml arcane/Dockerfile arcane/CHANGELOG.md
           git commit -m "Update app to $APP_VERSION (Arcane $ARCANE_VERSION)"
           git push
 
@@ -123,6 +139,17 @@ jobs:
             fi
           fi
 
+          notes=$(mktemp)
+          awk -v heading="## $APP_VERSION" '
+            $0 == "<!-- app-release -->" { if (found) exit; marker = 1; next }
+            marker { found = ($0 == heading); marker = 0; next }
+            found { print }
+          ' arcane/CHANGELOG.md > "$notes"
+          if ! grep -q '[^[:space:]]' "$notes"; then
+            printf 'Home-Assistant-App %s mit [Arcane %s](https://github.com/getarcaneapp/arcane/releases/tag/v%s).\n' \
+              "$APP_VERSION" "$ARCANE_VERSION" "$ARCANE_VERSION" > "$notes"
+          fi
+
           gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$commit" \
             --title "$APP_VERSION" \
-            --notes "Home-Assistant-App $APP_VERSION mit [Arcane $ARCANE_VERSION](https://github.com/getarcaneapp/arcane/releases/tag/v$ARCANE_VERSION)."
+            --notes-file "$notes"
