@@ -5,7 +5,6 @@ version: "1.0.1"
 arch:
   - amd64
   - aarch64
-stage: experimental
 startup: application
 init: true
 timeout: 30
