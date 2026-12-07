@@ -1,6 +1,12 @@
 # Changelog
 
 <!-- app-release -->
+## 1.2.1.4
+
+- In der Home-Assistant-Seitenleiste ersetzt ein **A** für Arcane das Docker-Symbol.
+- Basis: [Arcane 3.2.1](https://github.com/getarcaneapp/arcane/releases/tag/v3.2.1).
+
+<!-- app-release -->
 ## 1.2.1.3
 
 - Arcane öffnet sich über **Weboberfläche öffnen** direkt in Home Assistant.
