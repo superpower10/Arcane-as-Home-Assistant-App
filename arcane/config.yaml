@@ -1,7 +1,7 @@
 name: "Arcane"
 description: "Weboberfläche zur Verwaltung von Docker-Containern, Images und Compose-Projekten."
 slug: arcane
-version: "1.2.1.2"
+version: "1.2.1.3"
 arch:
   - amd64
   - aarch64
@@ -10,6 +10,11 @@ init: true
 timeout: 30
 backup: cold
 docker_api: true
+ingress: true
+ingress_port: 8099
+panel_title: Arcane
+panel_icon: mdi:docker
+panel_admin: true
 # Pass scalar options to the upstream image as environment variables.
 legacy: true
 map:
@@ -18,6 +23,7 @@ map:
 environment:
   DOCKER_HOST: "unix:///run/docker.sock"
   ARCANE_UPDATE_CHECK_ENABLED: "false"
+  ARCANE_TRUSTED_PROXIES: "127.0.0.1/32"
 ports:
   "3552/tcp": 3552
 ports_description:

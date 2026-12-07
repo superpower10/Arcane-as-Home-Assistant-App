@@ -1,6 +1,14 @@
 # Changelog
 
 <!-- app-release -->
+## 1.2.1.3
+
+- Arcane öffnet sich über **Weboberfläche öffnen** direkt in Home Assistant.
+- **In Seitenleiste anzeigen** fügt einen optionalen Arcane-Eintrag hinzu.
+- Die Arcane-Anmeldung bleibt aktiv. Remote-Agenten verbinden sich weiterhin über den direkten Manager-Port.
+- Basis: [Arcane 3.2.1](https://github.com/getarcaneapp/arcane/releases/tag/v3.2.1).
+
+<!-- app-release -->
 ## 1.2.1.2
 
 - Die Seitenleisten-Verknüpfung und die Ingress-Startseite wurden entfernt.
