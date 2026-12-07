@@ -5,9 +5,7 @@
 3. Deaktiviere auf der App-Infoseite den **Schutzmodus**, damit Home Assistant den Docker-Socket einbindet. Der Socket erlaubt Arcane, Docker auf dem Home-Assistant-Host zu verwalten. Verwende die HTTP-Weboberfläche im vertrauenswürdigen Netz und richte keine Internet-Portfreigabe dafür ein.
 4. Starte die App und wähle **Weboberfläche öffnen**. Arcane öffnet sich innerhalb von Home Assistant. Melde dich als `arcane` mit dem in Schritt 2 gesetzten Passwort an. Unter **Steuerung** kannst du **In Seitenleiste anzeigen** aktivieren. Direkter Zugriff über `http://<IP-von-Home-Assistant>:3552` ist weiterhin möglich. Sollte Port 3552 schon belegt sein, ändere den Host-Port im Tab **Konfiguration**.
 
-## Ingress-Test
-
-Dieser Branch ist für einen Test mit Arcane 3.2.1 vorgesehen. Er hat dieselbe Versionsnummer wie die veröffentlichte App und erscheint daher nicht als Update. Nutze zum Testen eine separate Home-Assistant-Testinstallation mit diesem Branch als lokale App.
+## Anmeldung und Remote-Agenten
 
 Arcane und Home Assistant behalten ihre eigenen Anmeldungen. Remote-Agenten verbinden sich weiterhin mit der direkten Manager-Adresse. Für den Keller-Agenten bleibt das die erreichbare Arcane-Adresse auf dem Home-Assistant-NUC mit dem freigegebenen Arcane-Port. Verwende für Agenten keine Ingress-URL.
 
