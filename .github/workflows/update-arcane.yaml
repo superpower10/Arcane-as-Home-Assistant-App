@@ -55,16 +55,20 @@ jobs:
               major, minor, patch = version_parts(arcane)
               if (major, minor, patch) < (3, 2, 0):
                   sys.exit("Arcane-Version liegt unter der Basis 3.2.0")
-              return f"{major - 2}.{minor - 2 if major == 3 else minor}.{patch}"
+              # Arcane 3.3.0 starts the app's 1.3 series at 1.3.1.
+              if major == 3 and minor >= 3:
+                  patch += 1
+              return f"{major - 2}.{minor}.{patch}"
 
           current = app[0] if legacy else pinned[0]
-          if not legacy and app[0] != app_version(current):
+          migrate = not legacy and current == "3.2.1" and app[0] == "1.0.1"
+          if not legacy and not migrate and app[0] != app_version(current):
               sys.exit("App-Version und Arcane-Version passen nicht zusammen")
           target = max(current, upstream[1], key=version_parts)
           with open(os.environ["GITHUB_OUTPUT"], "a") as output:
               print(f"arcane={target}", file=output)
               print(f"app={app_version(target)}", file=output)
-              if legacy or target != current:
+              if legacy or migrate or target != current:
                   print("update=true", file=output)
           print(f"Arcane {target} → App {app_version(target)}")
           PY
@@ -120,5 +124,5 @@ jobs:
           fi
 
           gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$commit" \
-            --title "Arcane für Home Assistant $APP_VERSION" \
+            --title "$APP_VERSION" \
             --notes "Home-Assistant-App $APP_VERSION mit [Arcane $ARCANE_VERSION](https://github.com/getarcaneapp/arcane/releases/tag/v$ARCANE_VERSION)."
