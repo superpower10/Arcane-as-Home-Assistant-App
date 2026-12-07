@@ -12,8 +12,6 @@ Du kannst die Repository-URL auch manuell unter **Einstellungen → Apps → App
 
 Arcane 3.2.0 entspricht App 1.0.0. Beispiele: Arcane 3.2.1 → App 1.0.1, Arcane 3.3.0 → App 1.1.0, Arcane 4.0.0 → App 2.0.0.<br><br>
 
-Aktualisiere den Home-Assistant-App-Store und installiere das angebotene Update.<br><br><br>
-
 # English - Arcane for Home Assistant
 
 Installs the [Arcane Manager](https://github.com/getarcaneapp/arcane) as a community add-on on Home Assistant OS. Supports x86-64 (`amd64`) and ARM64 (`aarch64`).
@@ -26,6 +24,4 @@ This button opens the dialog to add the repository, with the URL pre-filled.
 
 Alternatively, you can add the repository URL manually by going to **Settings → Add-ons → Add-on Store → ⋮ → Repositories**. Install **Arcane** and follow the [setup instructions](arcane/DOCS.md).<br><br>
 
-Arcane 3.2.0 maps to app 1.0.0. Examples: Arcane 3.2.1 → app 1.0.1, Arcane 3.3.0 → app 1.1.0, Arcane 4.0.0 → app 2.0.0.<br><br>
-
-Refresh the Home Assistant App Store and install the available update.
+Arcane 3.2.0 maps to app 1.0.0. Examples: Arcane 3.2.1 → app 1.0.1, Arcane 3.3.0 → app 1.1.0, Arcane 4.0.0 → app 2.0.0.
