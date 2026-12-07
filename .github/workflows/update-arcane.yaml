@@ -41,7 +41,7 @@ jobs:
           version = r'([0-9]+\.[0-9]+\.[0-9]+)'
           config = Path("arcane/config.yaml").read_text()
           dockerfile = Path("arcane/Dockerfile").read_text()
-          app = re.findall(r'^version: "' + version + r'"$', config, re.MULTILINE)
+          app = re.findall(r'^version: "([0-9]+\.[0-9]+\.[0-9]+(?:\.[0-9]+)?)"$', config, re.MULTILINE)
           pinned = re.findall(r'^ARG ARCANE_VERSION=' + version + r'$', dockerfile, re.MULTILINE)
           upstream = re.fullmatch(r'v' + version, sys.argv[1])
           legacy = 'FROM ghcr.io/getarcaneapp/manager:v' + '$' + '{BUILD_VERSION}' in dockerfile
@@ -59,15 +59,18 @@ jobs:
 
           current = app[0] if legacy else pinned[0]
           migrate = not legacy and current == "3.2.1" and app[0] == "1.0.1"
-          if not legacy and not migrate and app[0] != app_version(current):
+          app_base = ".".join(app[0].split(".")[:3])
+          if not legacy and not migrate and app_base != app_version(current):
               sys.exit("App-Version und Arcane-Version passen nicht zusammen")
           target = max(current, upstream[1], key=version_parts)
+          update = legacy or migrate or target != current
+          app_target = app_version(target) if update else app[0]
           with open(os.environ["GITHUB_OUTPUT"], "a") as output:
               print(f"arcane={target}", file=output)
-              print(f"app={app_version(target)}", file=output)
-              if legacy or migrate or target != current:
+              print(f"app={app_target}", file=output)
+              if update:
                   print("update=true", file=output)
-          print(f"Arcane {target} → App {app_version(target)}")
+          print(f"Arcane {target} → App {app_target}")
           PY
 
       - name: Image prüfen und App-Version aktualisieren
@@ -80,7 +83,7 @@ jobs:
           docker buildx imagetools inspect --raw "$image" |
             jq -e '([.manifests[] | select(.platform.os == "linux") | .platform.architecture] | contains(["amd64","arm64"]))' >/dev/null
 
-          sed -i -E "s/^version: \"[0-9]+\.[0-9]+\.[0-9]+\"$/version: \"$APP_VERSION\"/" arcane/config.yaml
+          sed -i -E "s/^version: \"[0-9]+\.[0-9]+\.[0-9]+(\.[0-9]+)?\"$/version: \"$APP_VERSION\"/" arcane/config.yaml
           if grep -Fqx 'ARG BUILD_VERSION' arcane/Dockerfile; then
             sed -i -e 's/^# The Supervisor passes config.yaml.s version as BUILD_VERSION\./# Arcane image version maintained by the update workflow./' \
               -e "s/^ARG BUILD_VERSION$/ARG ARCANE_VERSION=$ARCANE_VERSION/" \
