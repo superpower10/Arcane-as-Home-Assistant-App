@@ -1,6 +1,12 @@
 # Changelog
 
 <!-- app-release -->
+## 1.2.1.5
+
+- In der Home-Assistant-Seitenleiste wird wieder das Docker-Symbol angezeigt.
+- Basis: [Arcane 3.2.1](https://github.com/getarcaneapp/arcane/releases/tag/v3.2.1).
+
+<!-- app-release -->
 ## 1.2.1.4
 
 - In der Home-Assistant-Seitenleiste ersetzt ein **A** für Arcane das Docker-Symbol.
