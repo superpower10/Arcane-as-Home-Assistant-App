@@ -1,7 +1,7 @@
 name: "Arcane"
 description: "Weboberfläche zur Verwaltung von Docker-Containern, Images und Compose-Projekten."
 slug: arcane
-version: "1.2.1.3"
+version: "1.2.1.4"
 arch:
   - amd64
   - aarch64
@@ -13,7 +13,7 @@ docker_api: true
 ingress: true
 ingress_port: 8099
 panel_title: Arcane
-panel_icon: mdi:docker
+panel_icon: mdi:alpha-a
 panel_admin: true
 # Pass scalar options to the upstream image as environment variables.
 legacy: true
