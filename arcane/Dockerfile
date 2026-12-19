@@ -1,5 +1,5 @@
 # Arcane image version maintained by the update workflow.
-ARG ARCANE_VERSION=3.4.0
+ARG ARCANE_VERSION=3.4.1
 
 FROM --platform=$BUILDPLATFORM golang:1.26-alpine AS ingress
 ARG TARGETOS
