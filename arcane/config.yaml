@@ -1,7 +1,7 @@
 name: "Arcane"
 description: "Weboberfläche zur Verwaltung von Docker-Containern, Images und Compose-Projekten."
 slug: arcane
-version: "1.4.2"
+version: "1.5.0"
 arch:
   - amd64
   - aarch64
